@@ -1,4 +1,4 @@
-/* PadBridge site. Tek saat: tüm sürekli hareket `clock` üzerinden. */
+/* PadScreen site. Tek saat: tüm sürekli hareket `clock` üzerinden. */
 (function () {
   const cfg = window.PADBRIDGE || {};
   const root = document.documentElement;
@@ -25,12 +25,12 @@
     tr: {
       version: (v, m) => `Sürüm ${v}, macOS ${m} ve üstü, ücretsiz`,
       mac: 'Mac için indir', ipad: 'iPad uygulaması', soon: 'Çok yakında burada', soonIos: "Çok yakında App Store'da", ios: "App Store'dan indir",
-      toggle: 'Switch to English', title: "PadBridge: Mac pencerelerin iPad'inde"
+      toggle: 'Switch to English', title: "PadScreen: Mac pencerelerin iPad'inde"
     },
     en: {
       version: (v, m) => `Version ${v}, macOS ${m} or later, free`,
       mac: 'Download for Mac', ipad: 'iPad app', soon: 'Coming very soon', soonIos: 'Coming soon to the App Store', ios: 'Get it on the App Store',
-      toggle: 'Türkçeye geç', title: 'PadBridge: Your Mac windows on your iPad'
+      toggle: 'Türkçeye geç', title: 'PadScreen: Your Mac windows on your iPad'
     }
   };
   // öncelik: ?lang=tr|en (App Store bağlantıları için), sonra kayıtlı seçim, sonra tarayıcı dili

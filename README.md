@@ -1,4 +1,4 @@
-# PadBridge web sitesi
+# PadScreen web sitesi
 
 Derleme adımı olmayan statik site. Yerelde önizleme:
 

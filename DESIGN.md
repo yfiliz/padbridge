@@ -1,7 +1,7 @@
-# PadBridge web sitesi — tasarım kararları
+# PadScreen web sitesi — tasarım kararları
 
 ## Brief
-- Konu: PadBridge, Mac pencerelerini iPad/iPhone'da ayrı pencereler olarak açan ücretsiz uygulama.
+- Konu: PadScreen, Mac pencerelerini iPad/iPhone'da ayrı pencereler olarak açan ücretsiz uygulama.
 - Kitle: iPad'i Mac'in yanında ikinci çalışma yüzeyi olarak kullanmak isteyen Mac kullanıcıları.
 - Görev: Mac uygulamasını indirtmek, iPad uygulamasına yönlendirmek, güven vermek (ücretsiz, hesapsız, şifreli).
 - Dil: TR (varsayılan) + EN. Yığın: framework'süz statik HTML/CSS/JS (GitHub Pages). Derleme adımı yok.
