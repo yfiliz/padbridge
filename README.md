@@ -15,7 +15,8 @@ python3 -m http.server 8791 --directory Website
 2. `privacy.html` App Store Connect'teki "Gizlilik Politikası URL'si" alanına verilecek sayfadır. Uygulamanın veri davranışı değişirse bu sayfayı da güncelle.
 
 ## Barındırma
-- Site GitHub Pages'te (`yfiliz/padbridge` deposu, `main` dalı, kök klasör) ve **https://getpadscreen.com** adresinden yayında. `CNAME` dosyası alan adını tutar; silme.
-- DNS (Turkticaret): `@` için dört A kaydı `185.199.108.153`, `.109`, `.110`, `.111`; `www` için CNAME `yfiliz.github.io`. Eski `yfiliz.github.io/padbridge` adresi otomatik olarak getpadscreen.com'a yönlenir.
-- DMG sitenin içinde değil, GitHub Releases'ta durur; `config.js` en son sürümün DMG'sini gösterir.
-- Yayına almak: bu klasörde commit + `git push`. Bir iki dakikada canlıya çıkar.
+- Site Turkticaret hostingde (yusuffiliz.com.tr ile aynı cPanel hesabı, klasör `/getpadscreen.com`) ve **https://getpadscreen.com** adresinden yayında. SSL'i cPanel AutoSSL verir.
+- Yüklemek: değişiklikleri commit et, sonra `./yukle.sh` (önce görmek için `./yukle.sh --deneme`). FTP şifresi Anahtar Zinciri'nde (`yusuffiliz-ftp`).
+- `.htaccess`: cPanel bloğu + 404 sayfası, www → çıplak alan adı ve http → https yönlendirmesi.
+- DNS (Turkticaret): `@` A kaydı `31.186.11.109`, `www` CNAME `getpadscreen.com`.
+- DMG sitenin içinde değil, GitHub Releases'ta (`yfiliz/padbridge`) durur; `config.js` en son sürümün `PadScreen.dmg` dosyasını gösterir. GitHub Pages kapalı.

@@ -11,7 +11,7 @@ FTP_HOST="${FTP_HOST:-cpanel09-web-host-cl.turkticaret.net}"
 FTP_USER="${FTP_USER:-hay355gamezocom}"
 REMOTE_DIR="/getpadscreen.com"
 SITE_URL="https://getpadscreen.com"
-SKIP='^(CNAME|README\.md|DESIGN\.md|yukle\.sh|\.nojekyll|\.gitignore)$'
+SKIP='^(README\.md|DESIGN\.md|yukle\.sh|\.gitignore)$'
 
 if ! git diff --quiet HEAD || [ -n "$(git ls-files --others --exclude-standard)" ]; then
   echo "git'e kaydedilmemiş değişiklik var. Önce commit et, sonra tekrar çalıştır."; exit 1
