@@ -36,6 +36,8 @@
       <li>Mac pencerelerinin görüntüsü, Mac'in sesi, dokunuşlar, tuş vuruşları ve pano içeriği yalnızca senin Mac'in ile senin iPad'in ya da iPhone'un arasında, doğrudan gider.</li>
       <li>Bu bağlantı uçtan uca şifrelidir. Anahtarlar eşleştirme sırasında cihazlarında oluşturulur ve yalnızca cihazlarının Anahtar Zinciri'nde (Keychain) saklanır.</li>
       <li>Mac'e gönderdiğin fotoğraf, video ve dosyalar da aynı şifreli bağlantıdan gider ve Mac'te İndirilenler › PadScreen klasörüne kaydedilir. Adları ve içerikleri günlüklere yazılmaz; yarım kalan aktarım silinir.</li>
+      <li><strong>Mikrofon ve sesle yazma:</strong> “iPad mikrofonu Mac'te” açıksa iPad'inin mikrofonundaki ses aynı şifreli bağlantıdan canlı olarak Mac'ine gider; PadScreen bu sesi kaydetmez. Sesle yazmada konuşma, cihazın destekliyorsa cihazında yazıya çevrilir; desteklemiyorsa Apple'ın konuşma tanıma hizmeti Apple'ın gizlilik politikasıyla işler. Mac'e yalnızca ortaya çıkan metin gider.</li>
+      <li><strong>Mac'te arama:</strong> iPad'den aradığın metin Mac'inde Spotlight ile aranır; eşleşen dosya ve uygulama adları yalnızca iPad'ine gönderilir.</li>
       <li>Bu veriler bize ya da herhangi bir sunucuya gönderilmez. Uzaktan erişim için Tailscale kullanırsan trafik senin Tailscale ağın üzerinden, yine şifreli olarak gider.</li>
     </ul>
 
@@ -52,9 +54,12 @@
     <h2>İzinler</h2>
     <ul>
       <li><strong>Yerel Ağ</strong> (iPad, iPhone): Mac'ini aynı ağda bulmak için.</li>
+      <li><strong>Mikrofon ve Konuşma Tanıma</strong> (iPad, iPhone; isteğe bağlı): sesle yazma ve iPad mikrofonunu Mac'te kullanma için.</li>
+      <li><strong>Face ID</strong> (iPad, iPhone; isteğe bağlı): uygulama kilidi açıkken uygulamayı açmak için. Face ID verileri Apple'ın güvenli donanımından çıkmaz ve PadScreen'e hiç verilmez.</li>
       <li><strong>Ekran Kaydı</strong> (Mac): pencere görüntüsünü iPad'e göndermek için.</li>
       <li><strong>Erişilebilirlik</strong> (Mac): iPad'den gelen dokunuş ve tuşları Mac'e iletmek, pencereleri boyutlandırmak için.</li>
       <li><strong>Sistem sesi kaydı</strong> (Mac): Mac'in sesini iPad'de çalmak için.</li>
+      <li><strong>Yönetici parolası</strong> (Mac; isteğe bağlı): iPad mikrofonu için Mac'e “PadScreen Mikrofonu” ses aygıtını kurmak ya da kaldırmak için. Parolayı macOS sorar; PadScreen görmez ve saklamaz.</li>
     </ul>
 
     <h2>Çocuklar</h2>
@@ -76,6 +81,8 @@
       <li>Window video, Mac audio, touches, keystrokes and clipboard contents go directly between your Mac and your iPad or iPhone, and nowhere else.</li>
       <li>The connection is end-to-end encrypted. Keys are created on your devices during pairing and stored only in their Keychain.</li>
       <li>Photos, videos and files you send to your Mac travel over the same encrypted connection and are saved to Downloads › PadScreen on the Mac. Their names and contents are never written to logs, and an unfinished transfer is deleted.</li>
+      <li><strong>Microphone and dictation:</strong> if you turn on “iPad microphone on the Mac”, sound from your iPad's microphone goes live to your Mac over the same encrypted connection; PadScreen does not record it. When you dictate, speech is turned into text on your device whenever it supports that; otherwise Apple's speech recognition processes it under Apple's privacy policy. Only the resulting text goes to your Mac.</li>
+      <li><strong>Searching your Mac:</strong> the text you search for on the iPad is looked up on your Mac with Spotlight; matching file and app names are sent only to your iPad.</li>
       <li>None of this is sent to us or to any server. If you use Tailscale for remote access, traffic goes over your own Tailscale network, still encrypted.</li>
     </ul>
 
@@ -92,9 +99,12 @@
     <h2>Permissions</h2>
     <ul>
       <li><strong>Local Network</strong> (iPad, iPhone): to find your Mac on the same network.</li>
+      <li><strong>Microphone and Speech Recognition</strong> (iPad, iPhone; optional): for dictation and for using the iPad microphone on your Mac.</li>
+      <li><strong>Face ID</strong> (iPad, iPhone; optional): to unlock the app when App Lock is on. Face ID data never leaves Apple's secure hardware and is never available to PadScreen.</li>
       <li><strong>Screen Recording</strong> (Mac): to send window contents to your iPad.</li>
       <li><strong>Accessibility</strong> (Mac): to pass your touches and keystrokes to the Mac and resize windows.</li>
       <li><strong>System audio recording</strong> (Mac): to play your Mac's sound on the iPad.</li>
+      <li><strong>Administrator password</strong> (Mac; optional): to install or remove the “PadScreen Mikrofonu” audio device for the iPad microphone. macOS asks for the password; PadScreen never sees or stores it.</li>
     </ul>
 
     <h2>Children</h2>
