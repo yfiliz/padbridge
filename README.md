@@ -8,7 +8,7 @@ python3 -m http.server 8791 --directory Website
 
 ## Yayına almadan önce
 1. `assets/config.js` dosyasını doldur:
-   - `macDownloadURL`: notarize edilmiş DMG'nin adresi (ör. GitHub Releases `.../releases/latest/download/PadBridge.dmg`)
+   - `macDownloadURL`: notarize edilmiş DMG'nin adresi (ör. GitHub Releases `.../releases/latest/download/PadScreen.dmg`)
    - `appStoreURL`: iPad uygulaması yayınlanınca App Store bağlantısı
    - `supportURL`: destek e-postası (`mailto:`) ya da sayfası
    Boş bırakılan düğmeler "yakında" olarak görünür.
