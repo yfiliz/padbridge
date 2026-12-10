@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PadBridge: Mac pencerelerin iPad'inde</title>
+<meta name="description" content="PadBridge, Mac'indeki her pencereyi iPad'inde ayrı bir pencere olarak açar. Dokunarak, klavye ya da trackpad ile kullan. Ücretsiz, hesapsız, uçtan uca şifreli.">
+<meta name="theme-color" content="#2448DB">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/mona-200_900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="PadBridge: Mac pencerelerin iPad'inde">
+<meta property="og:description" content="Her Mac penceresi iPad'inde kendi penceresi olur. Ücretsiz, hesapsız, uçtan uca şifreli.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PadBridge","operatingSystem":"macOS 26, iPadOS 26, iOS 26","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mac pencerelerini iPad'de ayrı pencereler olarak açar."}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="PadBridge">
+    <img src="assets/icon.png" alt="" width="44" height="44">
+    <span>PadBridge</span>
+  </a>
+  <nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu">
+    <a class="nav__link" href="#ozellikler" data-tr="Özellikler" data-en="Features">Özellikler</a>
+    <a class="nav__link" href="#kurulum" data-tr="Kurulum" data-en="Setup">Kurulum</a>
+    <a class="nav__link" href="#sss" data-tr="SSS" data-en="FAQ">SSS</a>
+    <a class="nav__cta" href="#indir"><span data-tr="İndir" data-en="Download">İndir</span></a>
+    <button class="lang" id="langToggle" type="button" aria-label="EN, Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" data-theme="cobalt" aria-labelledby="heroTitle">
+    <div class="hero__head">
+      <h1 id="heroTitle" class="hero__title">
+        <span class="line"><span data-tr="Mac pencerelerin," data-en="Your Mac windows,">Mac pencerelerin,</span></span>
+        <span class="line"><span data-tr="iPad'inde." data-en="on your iPad.">iPad'inde.</span></span>
+      </h1>
+      <div class="hero__side" data-intro>
+        <p class="hero__lead" data-tr="Bütün masaüstünü değil, tek tek pencereleri gönder. iPad'de taşı, boyutlandır; Mac'teki pencere de aynı boyuta gelir." data-en="Send single windows, not your whole desktop. Move and resize them on the iPad, and the window on your Mac follows to the same size.">Bütün masaüstünü değil, tek tek pencereleri gönder. iPad'de taşı, boyutlandır; Mac'teki pencere de aynı boyuta gelir.</p>
+        <div class="cta">
+          <a class="btn btn--solid js-mac" href="#indir">
+            <span class="btn__label" data-tr="Mac için indir" data-en="Download for Mac">Mac için indir</span>
+            <span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5"/></svg></span>
+          </a>
+          <a class="btn btn--ghost js-ios" href="#indir">
+            <span class="btn__label js-ios-label" data-tr="iPad uygulaması" data-en="iPad app">iPad uygulaması</span>
+            <span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </a>
+        </div>
+        <p class="hero__meta js-version"></p>
+      </div>
+    </div>
+
+    <figure class="stage" id="stage" aria-labelledby="stageCap">
+      <div class="stage__devices">
+        <div class="mac" aria-hidden="true">
+          <div class="mac__screen">
+            <div class="mac__bar"><i></i><b></b><b></b><b></b></div>
+            <div class="mwin mwin--b"><div class="tl"><i></i><i></i><i></i></div><div class="lines"><i></i><i></i><i></i></div></div>
+            <div class="mwin mwin--a" id="macWin">
+              <div class="tl"><i></i><i></i><i></i></div>
+              <div class="doc"><i class="h"></i><i></i><i></i><i class="s"></i><i></i><span class="caret"></span></div>
+            </div>
+            <div class="mac__dock"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="mac__chin"></div>
+          <div class="mac__stand"></div>
+        </div>
+
+        <svg class="link" id="link" aria-hidden="true"><path id="linkPath" pathLength="100"/><path id="linkFlow" pathLength="100"/></svg>
+
+        <div class="ipad">
+          <div class="ipad__screen" id="ipadScreen">
+            <div class="iwin" id="ipadWin">
+              <div class="tl" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="doc" aria-hidden="true"><i class="h"></i><i></i><i></i><i class="s"></i><i></i><span class="caret"></span></div>
+              <button class="grip" id="grip" type="button" role="slider"
+                aria-label="iPad penceresinin boyutu" data-aria-tr="iPad penceresinin boyutu" data-aria-en="iPad window size"
+                aria-valuemin="40" aria-valuemax="100" aria-valuenow="70">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 7 7 17M17 12l-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="stage__cap" id="stageCap">
+        <span class="stage__hint" data-tr="Sağ alt köşeden tut ve sürükle. Mac penceresi onu izler." data-en="Grab the bottom right corner and drag. The Mac window follows.">Sağ alt köşeden tut ve sürükle. Mac penceresi onu izler.</span>
+        <span class="stage__readout" aria-live="off"><span data-tr="iPad" data-en="iPad">iPad</span> <b id="ro1">980 × 640</b> <span class="arrow" aria-hidden="true">→</span> Mac <b id="ro2">980 × 640</b> pt</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- FACTS -->
+  <section class="facts" data-theme="paper" aria-label="Kısaca" data-aria-tr="Kısaca" data-aria-en="At a glance">
+    <dl class="facts__row">
+      <div data-reveal><dt>0</dt><dd data-tr="hesap, abonelik ya da reklam" data-en="accounts, subscriptions or ads">hesap, abonelik ya da reklam</dd></div>
+      <div data-reveal><dt>6</dt><dd data-tr="haneli kodla bir kez eşleştir" data-en="digit code to pair, once">haneli kodla bir kez eşleştir</dd></div>
+      <div data-reveal><dt>40<small>Mbps</small></dt><dd data-tr="en yüksek görüntü akışı; ağ yavaşlayınca kendini ayarlar" data-en="peak video stream; it adapts when the network slows">en yüksek görüntü akışı; ağ yavaşlayınca kendini ayarlar</dd></div>
+      <div data-reveal><dt>⌘1<small>…</small>9</dt><dd data-tr="pencereler arasında tek tuşla geç" data-en="jump between windows with one shortcut">pencereler arasında tek tuşla geç</dd></div>
+    </dl>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="ozellikler" data-theme="paper" aria-labelledby="featTitle">
+    <h2 class="sec-title" id="featTitle" data-reveal data-tr="Masaüstün değil, pencerelerin." data-en="Not your desktop. Your windows.">Masaüstün değil, pencerelerin.</h2>
+    <div class="features__wrap">
+      <div class="fstage" aria-hidden="true">
+        <div class="fstage__ipad" id="fstage" data-ch="windows">
+          <div class="fl fl--windows"><div class="fw"><div class="tl"><i></i><i></i><i></i></div></div><div class="fw fw--2"><div class="tl"><i></i><i></i><i></i></div></div></div>
+          <div class="fl fl--overview"><div class="search"></div><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="fl fl--input"><div class="fw fw--full"><div class="tl"><i></i><i></i><i></i></div></div><span class="ripple"></span><div class="editbar"><i></i><i></i><i></i><i></i><i class="k">⌘</i><i class="k">⌥</i><i class="k">⇧</i></div></div>
+          <div class="fl fl--send"><div class="sendbar"><span></span></div><div class="sendcards"><i class="photo"></i><i class="doc"></i><i class="photo photo--2"></i></div></div>
+          <div class="fl fl--audio"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="fl fl--quality"><div class="fw fw--full sharp"><div class="tl"><i></i><i></i><i></i></div><div class="lines"><i></i><i></i><i></i><i></i></div></div></div>
+          <div class="fl fl--remote"><div class="route"><span class="node">Mac</span><span class="dash"></span><span class="node">iPad</span></div></div>
+          <div class="fl fl--private"><div class="code"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="lock" viewBox="0 0 40 48"><rect x="4" y="20" width="32" height="24" rx="5"/><path d="M11 20v-6a9 9 0 0 1 18 0v6"/></svg></div>
+        </div>
+      </div>
+      <ol class="chapters">
+        <li class="chapter" data-ch="windows">
+          <h3 data-tr="Pencere pencere" data-en="Window by window">Pencere pencere</h3>
+          <p data-tr="Her Mac penceresi iPad'de kendi penceresi olur. Yan yana koy, Stage Manager'da grupla, boyutlandır; görüntü kenarlara kadar dolar." data-en="Each Mac window becomes its own iPad window. Put them side by side, group them in Stage Manager, resize them; the picture fills edge to edge.">Her Mac penceresi iPad'de kendi penceresi olur. Yan yana koy, Stage Manager'da grupla, boyutlandır; görüntü kenarlara kadar dolar.</p>
+        </li>
+        <li class="chapter" data-ch="overview">
+          <h3 data-tr="Hepsi bir bakışta" data-en="Everything at a glance">Hepsi bir bakışta</h3>
+          <p data-tr="Açık pencereler ve yüklü uygulamalar tek ızgarada. Ara, dokun, aç. Kapalı bir Mac uygulamasını Spotlight'tan ya da Siri'ye söyleyerek de başlatırsın." data-en="Open windows and installed apps in one grid. Search, tap, open. You can also launch a Mac app from Spotlight or by asking Siri.">Açık pencereler ve yüklü uygulamalar tek ızgarada. Ara, dokun, aç. Kapalı bir Mac uygulamasını Spotlight'tan ya da Siri'ye söyleyerek de başlatırsın.</p>
+        </li>
+        <li class="chapter" data-ch="input">
+          <h3 data-tr="Parmak, klavye, trackpad" data-en="Finger, keyboard, trackpad">Parmak, klavye, trackpad</h3>
+          <p data-tr="Dokunmak tıklar, sürüklemek kaydırır, sağ tık ve sürükle bırak çalışır. Klavye yokken düzenleme çubuğu Geri Al, Kopyala, Yapıştır ve ⌘ ⌥ ⌃ ⇧ tuşlarını tek dokunuşa indirir; çubuğu ekranın istediğin kenarına taşırsın." data-en="Tap to click, drag to scroll; right click and drag and drop work too. Without a keyboard, the edit bar puts Undo, Copy, Paste and ⌘ ⌥ ⌃ ⇧ one tap away, on whichever screen edge you drag it to.">Dokunmak tıklar, sürüklemek kaydırır, sağ tık ve sürükle bırak çalışır. Klavye yokken düzenleme çubuğu Geri Al, Kopyala, Yapıştır ve ⌘ ⌥ ⌃ ⇧ tuşlarını tek dokunuşa indirir; çubuğu ekranın istediğin kenarına taşırsın.</p>
+        </li>
+        <li class="chapter" data-ch="send">
+          <h3 data-tr="Mac&#x27;e gönder" data-en="Send to your Mac">Mac'e gönder</h3>
+          <p data-tr="Fotoğrafları, videoları ve dosyaları pencere menüsünden Mac&#x27;e yolla. İndirilenler&#x27;deki PadBridge klasörüne iner; tanesi 4 GB&#x27;a kadar, aynı şifreli bağlantıdan gider." data-en="Send photos, videos and files to your Mac from the window menu. They land in a PadBridge folder in Downloads, up to 4 GB each, over the same encrypted link.">Fotoğrafları, videoları ve dosyaları pencere menüsünden Mac'e yolla. İndirilenler'deki PadBridge klasörüne iner; tanesi 4 GB'a kadar, aynı şifreli bağlantıdan gider.</p>
+        </li>
+        <li class="chapter" data-ch="audio">
+          <h3 data-tr="Ses de yanında" data-en="Sound comes along">Ses de yanında</h3>
+          <p data-tr="Mac'in sesi iPad'den çalar, Mac hoparlörleri susar. İstersen iki cihazda birden çalsın." data-en="Your Mac's sound plays from the iPad and the Mac speakers go quiet. Or let both play at once.">Mac'in sesi iPad'den çalar, Mac hoparlörleri susar. İstersen iki cihazda birden çalsın.</p>
+        </li>
+        <li class="chapter" data-ch="quality">
+          <h3 data-tr="Durunca netleşir" data-en="Sharpens when still">Durunca netleşir</h3>
+          <p data-tr="Kalite bağlantına göre kendini ayarlar. Hareketsiz kalan pencere tam netliğe çıkar; Wi‑Fi yavaşladığında görüntü donmaz, sadece hafifler." data-en="Quality follows your connection. A window that stops moving sharpens to full detail; when Wi‑Fi slows, the picture gets lighter instead of freezing.">Kalite bağlantına göre kendini ayarlar. Hareketsiz kalan pencere tam netliğe çıkar; Wi‑Fi yavaşladığında görüntü donmaz, sadece hafifler.</p>
+        </li>
+        <li class="chapter" data-ch="remote">
+          <h3 data-tr="Evden uzakta da" data-en="Away from home, too">Evden uzakta da</h3>
+          <p data-tr="Aynı Wi‑Fi'da Mac'ini kendiliğinden bulur. Dışarıdayken kendi Tailscale ağın üzerinden bağlanır; hangisi önce yanıt verirse o kullanılır." data-en="On the same Wi‑Fi it finds your Mac by itself. Away from home it connects over your own Tailscale network, using whichever path answers first.">Aynı Wi‑Fi'da Mac'ini kendiliğinden bulur. Dışarıdayken kendi Tailscale ağın üzerinden bağlanır; hangisi önce yanıt verirse o kullanılır.</p>
+        </li>
+        <li class="chapter" data-ch="private">
+          <h3 data-tr="Yalnızca ikiniz" data-en="Just the two of them">Yalnızca ikiniz</h3>
+          <p data-tr="Mac'teki 6 haneli kodu iPad'e bir kez girersin. Görüntü, ses ve tuş vuruşları iki cihaz arasında uçtan uca şifreli gider. Sunucu, hesap ve telemetri yok." data-en="Type the 6-digit code from your Mac into the iPad once. Video, sound and keystrokes travel end-to-end encrypted between the two. No servers, no account, no telemetry.">Mac'teki 6 haneli kodu iPad'e bir kez girersin. Görüntü, ses ve tuş vuruşları iki cihaz arasında uçtan uca şifreli gider. Sunucu, hesap ve telemetri yok.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="more" data-reveal>
+      <h3 class="more__title" data-tr="Ve dahası" data-en="And more">Ve dahası</h3>
+      <ul class="more__list">
+        <li><h3 data-tr="Kendi kısayolların" data-en="Your own shortcuts">Kendi kısayolların</h3><p data-tr="Düzenleme çubuğuna Kaydet, Bul, ⌘Tab gibi hazır kısayolları ya da kendi tuş birleşimini ekle." data-en="Add ready-made shortcuts like Save, Find and ⌘Tab to the edit bar, or build your own key combo.">Düzenleme çubuğuna Kaydet, Bul, ⌘Tab gibi hazır kısayolları ya da kendi tuş birleşimini ekle.</p></li>
+        <li><h3 data-tr="Trackpad modu" data-en="Trackpad mode">Trackpad modu</h3><p data-tr="İstersen tek parmak Mac imlecini sürer, dokunuş imlecin olduğu yere tıklar." data-en="If you like, one finger moves the Mac pointer and a tap clicks wherever it is.">İstersen tek parmak Mac imlecini sürer, dokunuş imlecin olduğu yere tıklar.</p></li>
+        <li><h3 data-tr="İmleç pedi" data-en="Cursor pad">İmleç pedi</h3><p data-tr="Parmağını kaydır, metin imleci harf harf ya da satır satır ilerlesin. ⇧ ile seçer, ⌥ ile kelime atlar." data-en="Slide a finger to move the text cursor by character or line. Hold ⇧ to select, ⌥ to jump by word.">Parmağını kaydır, metin imleci harf harf ya da satır satır ilerlesin. ⇧ ile seçer, ⌥ ile kelime atlar.</p></li>
+        <li><h3 data-tr="Görüntüyü büyüt" data-en="Zoom the picture">Görüntüyü büyüt</h3><p data-tr="İki parmakla 4 kata kadar yakınlaştır. Mac&#x27;teki pencere olduğu gibi kalır." data-en="Pinch to zoom up to 4×. The window on your Mac stays as it is.">İki parmakla 4 kata kadar yakınlaştır. Mac'teki pencere olduğu gibi kalır.</p></li>
+        <li><h3 data-tr="Klavyenin üstünde kalır" data-en="Stays above the keyboard">Klavyenin üstünde kalır</h3><p data-tr="Ekran klavyesi açılınca yazdığın yer klavyenin üstüne kayar, kapanınca geri iner." data-en="When the on-screen keyboard opens, the spot you&#x27;re typing in slides above it and comes back down after.">Ekran klavyesi açılınca yazdığın yer klavyenin üstüne kayar, kapanınca geri iner.</p></li>
+        <li><h3 data-tr="Hızlı pencere geçişi" data-en="Quick window switching">Hızlı pencere geçişi</h3><p data-tr="Pencere menüsünden başka bir Mac penceresine geç; iPhone&#x27;da aynı ekranda değişir." data-en="Jump to another Mac window from the window menu; on iPhone it swaps in place.">Pencere menüsünden başka bir Mac penceresine geç; iPhone'da aynı ekranda değişir.</p></li>
+        <li><h3 data-tr="iCloud ile her cihazında" data-en="On every device with iCloud">iCloud ile her cihazında</h3><p data-tr="Elle eklediğin Mac adresleri ve adları iPad&#x27;in ile iPhone&#x27;un arasında eşitlenir. Eşleşme anahtarları cihazda kalır." data-en="Mac addresses you add and the names you give them sync between your iPad and iPhone. Pairing keys stay on each device.">Elle eklediğin Mac adresleri ve adları iPad'in ile iPhone'un arasında eşitlenir. Eşleşme anahtarları cihazda kalır.</p></li>
+        <li><h3 data-tr="Mobil veride tasarruf" data-en="Saves mobile data">Mobil veride tasarruf</h3><p data-tr="iPhone hücresel bağlantıdayken görüntü daha az veri harcayacak şekilde sınırlanabilir." data-en="On cellular, your iPhone can cap the stream so it uses less data.">iPhone hücresel bağlantıdayken görüntü daha az veri harcayacak şekilde sınırlanabilir.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="setup" id="kurulum" data-theme="night" aria-labelledby="setupTitle">
+    <h2 class="sec-title" id="setupTitle" data-reveal data-tr="İki dakikada hazır." data-en="Ready in two minutes.">İki dakikada hazır.</h2>
+    <ol class="steps">
+      <li class="step" data-reveal>
+        <div class="step__fig" aria-hidden="true">
+          <div class="dmg"><img src="assets/icon.png" alt="" width="56" height="56" loading="lazy"><span class="dmg__arrow"></span><span class="dmg__folder"></span></div>
+        </div>
+        <span class="step__n">1</span>
+        <h3 data-tr="Mac'e kur" data-en="Install on your Mac">Mac'e kur</h3>
+        <p data-tr="İndirdiğin dosyayı aç, PadBridge'i Uygulamalar'a sürükle. Menü çubuğunda belirir; Ekran Kaydı ve Erişilebilirlik iznini bir kez verirsin." data-en="Open the download and drag PadBridge into Applications. It appears in the menu bar; you grant Screen Recording and Accessibility once.">İndirdiğin dosyayı aç, PadBridge'i Uygulamalar'a sürükle. Menü çubuğunda belirir; Ekran Kaydı ve Erişilebilirlik iznini bir kez verirsin.</p>
+      </li>
+      <li class="step" data-reveal>
+        <div class="step__fig" aria-hidden="true">
+          <div class="find"><span class="find__ipad"><i></i><i></i></span><span class="find__ping"></span></div>
+        </div>
+        <span class="step__n">2</span>
+        <h3 data-tr="iPad'e kur" data-en="Install on your iPad">iPad'e kur</h3>
+        <p data-tr="iPad uygulamasını App Store'dan yükle. Aynı ağdaysan Mac'in listede kendiliğinden görünür." data-en="Get the iPad app from the App Store. On the same network, your Mac shows up in the list by itself.">iPad uygulamasını App Store'dan yükle. Aynı ağdaysan Mac'in listede kendiliğinden görünür.</p>
+      </li>
+      <li class="step" data-reveal>
+        <div class="step__fig" aria-hidden="true">
+          <div class="pin" id="pin"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="step__n">3</span>
+        <h3 data-tr="Kodu gir" data-en="Enter the code">Kodu gir</h3>
+        <p data-tr="Mac'in menüsündeki “Yeni cihaz eşleştir” bir kod gösterir, onu iPad'e yazarsın. Sonrasında uyku ya da ağ değişse de kendiliğinden bağlanır." data-en="“Pair new device” in the Mac menu shows a code; you type it on the iPad. After that it reconnects by itself, through sleep and network changes.">Mac'in menüsündeki “Yeni cihaz eşleştir” bir kod gösterir, onu iPad'e yazarsın. Sonrasında uyku ya da ağ değişse de kendiliğinden bağlanır.</p>
+      </li>
+    </ol>
+    <dl class="reqs" data-reveal>
+      <div><dt>Mac</dt><dd data-tr="macOS 26 veya üstü, Apple Silicon önerilir" data-en="macOS 26 or later, Apple Silicon recommended">macOS 26 veya üstü, Apple Silicon önerilir</dd></div>
+      <div><dt>iPad, iPhone</dt><dd data-tr="iPadOS 26 ya da iOS 26 veya üstü" data-en="iPadOS 26 or iOS 26 or later">iPadOS 26 ya da iOS 26 veya üstü</dd></div>
+      <div><dt data-tr="Ağ" data-en="Network">Ağ</dt><dd data-tr="Aynı Wi‑Fi, uzaktan erişim için Tailscale" data-en="The same Wi‑Fi, Tailscale for remote access">Aynı Wi‑Fi, uzaktan erişim için Tailscale</dd></div>
+    </dl>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="sss" data-theme="paper" aria-labelledby="faqTitle">
+    <h2 class="sec-title" id="faqTitle" data-reveal data-tr="Sorular" data-en="Questions">Sorular</h2>
+    <div class="faq__list">
+      <details>
+        <summary><span data-tr="Gerçekten ücretsiz mi?" data-en="Is it really free?">Gerçekten ücretsiz mi?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Evet. Abonelik, uygulama içi satın alma ya da reklam yok. Görüntü senin cihazların arasında aktığı için bizim çalıştırdığımız bir sunucu da yok." data-en="Yes. No subscription, in-app purchases or ads. The video flows between your own devices, so there are no servers of ours to run.">Evet. Abonelik, uygulama içi satın alma ya da reklam yok. Görüntü senin cihazların arasında aktığı için bizim çalıştırdığımız bir sunucu da yok.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="Verilerim nereye gidiyor?" data-en="Where does my data go?">Verilerim nereye gidiyor?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Hiçbir yere. Ekran, ses ve tuş vuruşları yalnızca Mac'inle iPad'in arasında, uçtan uca şifreli gider. Ayrıntılar gizlilik sayfasında." data-en="Nowhere. Screen, sound and keystrokes go only between your Mac and iPad, end-to-end encrypted. Details are on the privacy page.">Hiçbir yere. Ekran, ses ve tuş vuruşları yalnızca Mac'inle iPad'in arasında, uçtan uca şifreli gider. Ayrıntılar gizlilik sayfasında.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="Mac uygulaması neden App Store'da değil?" data-en="Why isn't the Mac app on the App Store?">Mac uygulaması neden App Store'da değil?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Başka uygulamalara tıklama ve tuş gönderebilmek için macOS'un yalnızca sandbox dışındaki uygulamalara verdiği izinler gerekiyor. Mac uygulaması Developer ID ile imzalı ve Apple tarafından onaylanmış (notarize) olarak buradan dağıtılıyor." data-en="Sending clicks and keystrokes to other apps needs permissions macOS only gives to apps outside the sandbox. The Mac app is signed with Developer ID, notarized by Apple and distributed here.">Başka uygulamalara tıklama ve tuş gönderebilmek için macOS'un yalnızca sandbox dışındaki uygulamalara verdiği izinler gerekiyor. Mac uygulaması Developer ID ile imzalı ve Apple tarafından onaylanmış (notarize) olarak buradan dağıtılıyor.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="Neden Ekran Kaydı ve Erişilebilirlik izni istiyor?" data-en="Why does it ask for Screen Recording and Accessibility?">Neden Ekran Kaydı ve Erişilebilirlik izni istiyor?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Ekran Kaydı, pencerelerin görüntüsünü iPad'e göndermek için. Erişilebilirlik, iPad'den gelen dokunuşları ve tuşları Mac'e iletmek ve pencereleri boyutlandırmak için." data-en="Screen Recording sends window contents to your iPad. Accessibility passes your touches and keys to the Mac and resizes windows.">Ekran Kaydı, pencerelerin görüntüsünü iPad'e göndermek için. Erişilebilirlik, iPad'den gelen dokunuşları ve tuşları Mac'e iletmek ve pencereleri boyutlandırmak için.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="Evden uzaktayken nasıl bağlanırım?" data-en="How do I connect when I'm away?">Evden uzaktayken nasıl bağlanırım?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Mac'e ve iPad'e Tailscale kur, aynı hesapla giriş yap. PadBridge Mac'in Tailscale adresini kendiliğinden öğrenir." data-en="Install Tailscale on both and sign in with the same account. PadBridge learns your Mac's Tailscale address by itself.">Mac'e ve iPad'e Tailscale kur, aynı hesapla giriş yap. PadBridge Mac'in Tailscale adresini kendiliğinden öğrenir.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="Mac'e dosya gönderebilir miyim?" data-en="Can I send files to my Mac?">Mac'e dosya gönderebilir miyim?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Evet. Pencere menüsünde Mac&#x27;e gönder&#x27;e dokun, fotoğraf, video ya da dosya seç. Mac&#x27;te İndirilenler › PadBridge klasörüne kaydedilir; aynı adda dosya varsa üzerine yazılmaz." data-en="Yes. Tap Send to Mac in the window menu and pick photos, videos or files. They&#x27;re saved to Downloads › PadBridge on your Mac; a file with the same name is never overwritten.">Evet. Pencere menüsünde Mac'e gönder'e dokun, fotoğraf, video ya da dosya seç. Mac'te İndirilenler › PadBridge klasörüne kaydedilir; aynı adda dosya varsa üzerine yazılmaz.</p></div>
+      </details>
+      <details>
+        <summary><span data-tr="iPhone'da çalışır mı?" data-en="Does it work on iPhone?">iPhone'da çalışır mı?</span><i aria-hidden="true"></i></summary>
+        <div class="faq__a"><p data-tr="Evet. iPhone'da pencere ekrana sığdırılarak gösterilir, iki parmakla yakınlaştırabilirsin. Mobil veride görüntüyü daha az veri harcayacak şekilde sınırlayabilirsin." data-en="Yes. On iPhone the window is fitted to the screen and you can pinch to zoom. On cellular you can cap the stream to use less data.">Evet. iPhone'da pencere ekrana sığdırılarak gösterilir, iki parmakla yakınlaştırabilirsin. Mobil veride görüntüyü daha az veri harcayacak şekilde sınırlayabilirsin.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="outro" id="indir" data-theme="cobalt" aria-labelledby="dlTitle">
+    <div class="outro__top">
+      <h2 class="outro__title" id="dlTitle" data-reveal data-tr="İki ekran, tek masa." data-en="Two screens, one desk.">İki ekran, tek masa.</h2>
+      <div class="cta" data-reveal>
+        <a class="btn btn--solid js-mac" href="#indir">
+          <span class="btn__label" data-tr="Mac için indir" data-en="Download for Mac">Mac için indir</span>
+          <span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5"/></svg></span>
+        </a>
+        <a class="btn btn--ghost js-ios" href="#indir">
+          <span class="btn__label js-ios-label" data-tr="iPad uygulaması" data-en="iPad app">iPad uygulaması</span>
+          <span class="btn__chip" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+        </a>
+      </div>
+      <p class="hero__meta js-version"></p>
+    </div>
+    <p class="wordmark" aria-hidden="true">PadBridge</p>
+  </section>
+</main>
+
+<footer class="foot" data-theme="cobalt">
+  <span>© <span id="year">2026</span> PadBridge</span>
+  <span class="foot__links">
+    <a href="privacy.html" data-tr="Gizlilik" data-en="Privacy">Gizlilik</a>
+    <a class="js-support" href="#" hidden data-tr="Destek" data-en="Support">Destek</a>
+  </span>
+  <span class="foot__tm" data-tr="Mac, iPad, iPhone, macOS ve App Store, Apple Inc.'in ticari markalarıdır." data-en="Mac, iPad, iPhone, macOS and App Store are trademarks of Apple Inc.">Mac, iPad, iPhone, macOS ve App Store, Apple Inc.'in ticari markalarıdır.</span>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Yukarı çık" data-aria-tr="Yukarı çık" data-aria-en="Back to top" hidden>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg>
+  <svg class="totop__ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="100"/></svg>
+</button>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
