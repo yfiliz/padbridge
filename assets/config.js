@@ -9,5 +9,5 @@ window.PADBRIDGE = {
   // App Store bağlantısı (ör. "https://apps.apple.com/app/id0000000000"). Boşsa "yakında".
   appStoreURL: "",
   // Destek e-postası ya da sayfası (mailto:... veya https://...).
-  supportURL: ""
+  supportURL: "https://github.com/yfiliz/padbridge/issues"
 };
