@@ -33,11 +33,11 @@
       toggle: 'Türkçeye geç', title: 'PadScreen: Your Mac windows on your iPad'
     }
   };
-  // öncelik: ?lang=tr|en (App Store bağlantıları için), sonra kayıtlı seçim, sonra tarayıcı dili
+  // öncelik: ?lang=tr|en (App Store bağlantıları için), sonra kayıtlı seçim; birincil dil İngilizce
   const qlang = new URLSearchParams(location.search).get('lang');
   if (qlang === 'tr' || qlang === 'en') localStorage.setItem('pb-lang', qlang);
   const saved = localStorage.getItem('pb-lang');
-  let lang = saved || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+  let lang = saved || 'en';
   const toggle = $('#langToggle');
 
   function applyLang() {
