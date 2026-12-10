@@ -24,16 +24,18 @@
   const text = {
     tr: {
       version: (v, m) => `Sürüm ${v}, macOS ${m} ve üstü, ücretsiz`,
-      mac: 'Mac için indir', ipad: 'iPad uygulaması', soon: 'Çok yakında burada', soonIos: "Çok yakında App Store'da", ios: "App Store'dan indir",
-      toggle: 'Switch to English', title: "PadScreen: Mac pencerelerin iPad'inde"
+      mac: 'Mac için indir', ipad: 'iPad uygulaması', iphone: 'iPhone uygulaması', soon: 'Çok yakında burada', soonIos: "Çok yakında App Store'da", ios: "App Store'dan indir",
+      toggle: 'Switch to English', title: "PadScreen: Mac uygulamaların iPad ve iPhone'unda"
     },
     en: {
       version: (v, m) => `Version ${v}, macOS ${m} or later, free`,
-      mac: 'Download for Mac', ipad: 'iPad app', soon: 'Coming very soon', soonIos: 'Coming soon to the App Store', ios: 'Get it on the App Store',
-      toggle: 'Türkçeye geç', title: 'PadScreen: Your Mac windows on your iPad'
+      mac: 'Download for Mac', ipad: 'iPad app', iphone: 'iPhone app', soon: 'Coming very soon', soonIos: 'Coming soon to the App Store', ios: 'Get it on the App Store',
+      toggle: 'Türkçeye geç', title: 'PadScreen: Your Mac apps on your iPad and iPhone'
     }
   };
   // öncelik: ?lang=tr|en (App Store bağlantıları için), sonra kayıtlı seçim; birincil dil İngilizce
+  // iPhone'dan girilince iOS düğmesi "iPhone uygulaması" der (iPad'ler masaüstü UA'sı da gönderebilir; onlar iPad kalır).
+  const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
   const qlang = new URLSearchParams(location.search).get('lang');
   if (qlang === 'tr' || qlang === 'en') localStorage.setItem('pb-lang', qlang);
   const saved = localStorage.getItem('pb-lang');
@@ -51,7 +53,7 @@
     if (toggle) { const v = lang === 'tr' ? 'EN' : 'TR'; toggle.textContent = v; toggle.setAttribute('aria-label', `${v}, ${t.toggle}`); }
     $$('.js-version').forEach((el) => { el.textContent = t.version(cfg.version || '1.0.0', cfg.minMacOS || '26'); });
     $$('.js-mac').forEach((a) => { a.href = cfg.macDownloadURL || '#indir'; $('.btn__label', a).textContent = t.mac; });
-    $$('.js-ios').forEach((a) => { a.href = cfg.appStoreURL || '#indir'; $('.js-ios-label', a).textContent = cfg.appStoreURL ? t.ios : t.ipad; });
+    $$('.js-ios').forEach((a) => { a.href = cfg.appStoreURL || '#indir'; $('.js-ios-label', a).textContent = cfg.appStoreURL ? t.ios : (isIPhone ? t.iphone : t.ipad); });
   }
   if (toggle) toggle.addEventListener('click', () => { lang = lang === 'tr' ? 'en' : 'tr'; localStorage.setItem('pb-lang', lang); applyLang(); });
   $$('.js-support').forEach((a) => { if (cfg.supportURL) { a.href = cfg.supportURL; a.hidden = false; } });
