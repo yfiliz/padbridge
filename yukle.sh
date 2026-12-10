@@ -45,13 +45,15 @@ upload_once() { # $1 yerel dosya, $2 sunucudaki geçici yol
     ftp --ftp-create-dirs -C - -T "$1" "$BASE$2" 2>/dev/null || true
   done
 }
+# Doğrulama HTTPS'ten (büyük dosya FTPS'te kesilir); web'den verilmeyen dosyalar (.htaccess) için FTP'den.
+same() { [ "$(curl -s "$SITE_URL/$1.yukleniyor?d=$RANDOM" | md5 -q)" = "$3" ] || [ "$(ftp "$BASE$2" 2>/dev/null | md5 -q)" = "$3" ]; }
 # $1 yerel dosya, $2 sunucudaki yol (REMOTE_DIR'e göre)
 put() {
   printf '  ↑ %s ... ' "$2"; local tmp="$REMOTE_DIR/$2.yukleniyor" want ok=0 attempt
   want=$(md5 -q "$1")
   for attempt in 1 2 3 4 5; do
     ftp -Q "DELE $tmp" "$BASE/" -o /dev/null 2>/dev/null || true
-    if upload_once "$1" "$tmp" && [ "$(curl -s "$SITE_URL/$2.yukleniyor?d=$RANDOM" | md5 -q)" = "$want" ]; then ok=1; break; fi
+    if upload_once "$1" "$tmp" && same "$2" "$tmp" "$want"; then ok=1; break; fi
     sleep 3
   done
   [ $ok = 1 ] || { ftp -Q "DELE $tmp" "$BASE/" -o /dev/null 2>/dev/null || true; echo "BAŞARISIZ, durduruldu."; exit 1; }
