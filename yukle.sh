@@ -32,23 +32,17 @@ PASS=$(security find-generic-password -s yusuffiliz-ftp -a "$FTP_USER" -w 2>/dev
   echo "Anahtar Zinciri'nde FTP şifresi yok: security add-generic-password -U -s yusuffiliz-ftp -a $FTP_USER -w"; exit 1; }
 ftp() { curl -sS --ssl-reqd --connect-timeout 15 -K <(printf 'user = "%s:%s"\n' "$FTP_USER" "$PASS") "$@"; }
 BASE="ftp://$FTP_HOST"
-# Bu sunucu şifreli bağlantıda ~16 KB'tan büyük tek aktarımı kesiyor: geçici ada kaldığı yerden devam ederek yaz,
-# geri indirip md5 ile doğrula, sonra tek hamlede asıl adına taşı (canlı dosya hiç yarım kalmaz).
-trap 'unset PASS' EXIT
-remote_size() { ftp -I "$BASE$1" 2>/dev/null | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}'; }
-# Kopan yerden devam eder: sunucudaki boyutu sorar, eksik kısmı ekler (APPE). Bağlantı ~16 KB'ta kesilse
-# de her turda ilerler; bir parçanın kopması dosyayı baştan yüklemeyi gerektirmez.
-upload_once() {
-  local total size prev=-1 stall=0
-  total=$(stat -f %z "$1")
-  ftp --ftp-create-dirs -T /dev/null "$BASE$2" 2>/dev/null || return 1
+# Bu sunucu şifreli bağlantıda aktarımı zaman zaman yarıda kesiyor. Dosya geçici ada yazılır; kopan
+# aktarım sunucudaki boyuttan devam ettirilir (curl -C -). Sonra geri indirilip md5 ile doğrulanır ve
+# tek hamlede asıl adına taşınır (canlı dosya hiç yarım kalmaz).
+upload_once() { # $1 yerel dosya, $2 sunucudaki geçici yol
+  local want have n=0; want=$(stat -f%z "$1")
+  [ "$want" -gt 0 ] || { ftp --ftp-create-dirs -T "$1" "$BASE$2" 2>/dev/null; return; }
   while :; do
-    size=$(remote_size "$2"); size=${size:-0}
-    [ "$size" = "$total" ] && return 0
-    [ "$size" -gt "$total" ] && return 1
-    if [ "$size" = "$prev" ]; then stall=$((stall + 1)); [ $stall -ge 8 ] && return 1; sleep 2; else stall=0; fi
-    prev=$size
-    ftp -C - -T "$1" "$BASE$2" 2>/dev/null || true
+    have=$(ftp -I "$BASE$2" 2>/dev/null | awk 'tolower($1)=="content-length:"{print $2+0}'); have=${have:-0}
+    [ "$have" -ge "$want" ] && return 0
+    n=$((n+1)); [ $n -gt 300 ] && return 1
+    ftp --ftp-create-dirs -C - -T "$1" "$BASE$2" 2>/dev/null || true
   done
 }
 # $1 yerel dosya, $2 sunucudaki yol (REMOTE_DIR'e göre)
