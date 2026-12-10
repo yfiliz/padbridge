@@ -34,3 +34,12 @@ Header set Cache-Control "public, max-age=2592000"
 Header set Cache-Control "public, max-age=3600"
 </FilesMatch>
 </IfModule>
+
+# DMG indirmesi: doğru tür, her zaman dosya olarak insin, yeni sürüm önbellekte takılmasın
+AddType application/x-apple-diskimage .dmg
+<IfModule mod_headers.c>
+<FilesMatch "\.dmg$">
+Header set Content-Disposition "attachment"
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
